@@ -1,0 +1,240 @@
+/* ================================================= */
+/* 0. ROOT & GLOBAL RESETS (Advanced Typography) */
+/* ================================================= */
+
+:root {
+    /* Color Palette */
+    --color-background-dark: #121212;
+    --color-surface: #1e1e1e;
+    --color-input-field: #333333; /* Corrected, medium-dark background for inputs */
+    --color-text-light: #e0e0e0;
+    --color-text-medium: #a0a0a0;
+    --color-primary: #007bff; /* Bright accent for links/buttons */
+    --color-success: #28a745;
+    --color-border: #333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+}
+
+/* The primary application container */
+.App {
+    min-height: 100vh;
+}
+
+/* Main content area styling */
+main {
+    max-width: 900px; 
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--color-surface); 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+}
+
+/* ================================================= */
+/* 1. HEADER/NAVIGATION STYLES (Used by Layout.js) */
+/* ================================================= */
+
+.App-header {
+    background-color: #000000; 
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.App-title {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 800; 
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease-out;
+}
+
+.App-title:hover {
+    color: var(--color-primary);
+}
+
+.App-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border: 2px solid var(--color-primary);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+}
+
+.App-link:hover {
+    background-color: var(--color-primary);
+    color: #000000;
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* ================================================= */
+/* 2. POST LIST STYLES (Used by PostList.js) */
+/* ================================================= */
+
+.post-list-container h2 {
+    text-align: left;
+    color: var(--color-text-light);
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    font-size: 2.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.post-summary {
+    background-color: #252525; 
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-primary); 
+    transition: transform 0.3s ease-in-out;
+}
+
+.post-summary:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+.post-summary h3 a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    display: block;
+    transition: color 0.3s;
+}
+
+.post-summary h3 a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.post-date {
+    font-size: 0.9rem;
+    color: var(--color-text-medium);
+    margin-bottom: 15px;
+}
+
+.post-summary p {
+    color: var(--color-text-medium);
+}
+
+/* ================================================= */
+/* 3. POST DETAILS STYLES (Used by PostDetails.js) */
+/* ================================================= */
+
+.post-detail-container h1 {
+    font-size: 3rem;
+    color: var(--color-text-light);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.post-meta {
+    font-size: 1rem;
+    color: var(--color-text-medium);
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.post-content p {
+    line-height: 2; 
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+/* ================================================= */
+/* 4. POST FORM STYLES (Used by PostForm.js - Full Page) */
+/* ================================================= */
+
+.post-form-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 50px;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    min-height: 85vh; 
+}
+
+.post-form-container h2 {
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-input-field); 
+    color: var(--color-text-light);
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 300px;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background-color: var(--color-success); 
+    color: var(--color-background-dark);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #1e8736;
+    transform: translateY(-1px);
+}
